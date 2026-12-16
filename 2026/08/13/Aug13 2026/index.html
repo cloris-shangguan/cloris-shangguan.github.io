@@ -1,0 +1,899 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="keywords" content="Hexo Theme Redefine">
+    
+    
+    <meta name="author" content="Cloris Shang-Guan">
+    
+    <!-- Completely eliminate flash of wrong theme -->
+    <script>
+        (function() {
+            const THEME_KEY = "REDEFINE-THEME-STATUS";
+            const DARK = "dark", LIGHT = "light";
+            
+            // Get preferred theme
+            function getTheme() {
+                try {
+                    const saved = localStorage.getItem(THEME_KEY);
+                    if (saved) {
+                        const { isDark } = JSON.parse(saved);
+                        return isDark ? DARK : LIGHT;
+                    }
+                } catch (e) {}
+                
+                // changed by Cloris
+              // return matchMedia("(prefers-color-scheme: dark)").matches ? DARK : LIGHT;
+                return window.theme.colors.default_mode || LIGHT;
+            }
+            
+            // Apply theme to document
+            function applyTheme(theme) {
+                const isDark = theme === DARK;
+                const root = document.documentElement;
+                
+                // Set classes for compatibility
+                root.classList.add(theme);
+                root.classList.remove(isDark ? LIGHT : DARK);
+                root.style.colorScheme = theme;
+            }
+            
+            // Initial application
+            const theme = getTheme();
+            applyTheme(theme);
+            
+            // Listen for system preference changes
+            matchMedia("(prefers-color-scheme: dark)").addEventListener("change", ({ matches }) => {
+                // Only update if using system preference (no localStorage entry)
+                if (!localStorage.getItem(THEME_KEY)) {
+                    applyTheme(matches ? DARK : LIGHT);
+                }
+            });
+            
+            // Set body classes ASAP (before DOMContentLoaded)
+            (function() {
+                const addBodyClass = () => {
+                    const b = document.body;
+                    if (!b) return false;
+                    b.classList.add(theme + "-mode");
+                    return true;
+                };
+
+                // Try immediately
+                if (addBodyClass()) return;
+
+                // Observe until body exists
+                const mo = new MutationObserver(() => {
+                    if (addBodyClass()) mo.disconnect();
+                });
+                mo.observe(document.documentElement, { childList: true, subtree: true });
+            })();
+        })();
+    </script>
+    
+    <!-- preconnect -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    
+    <!--- Seo Part-->
+    
+    <link rel="canonical" href="https://cloris-shangguan.github.io/2026/08/13/aug13 2026/"/>
+    <meta name="robots" content="index,follow">
+    <meta name="googlebot" content="index,follow">
+    <meta name="revisit-after" content="1 days">
+    
+    
+        
+        <meta name="description" content="Hexo Theme Redefine, Redefine Your Hexo Journey.">
+<meta property="og:type" content="article">
+<meta property="og:title" content="边界">
+<meta property="og:url" content="https://cloris-shangguan.github.io/2026/08/13/Aug13%202026/index.html">
+<meta property="og:site_name" content="Cloris Shang-Guan">
+<meta property="og:description" content="Hexo Theme Redefine, Redefine Your Hexo Journey.">
+<meta property="og:locale" content="en_US">
+<meta property="og:image" content="https://cloris-shangguan.github.io/images/redefine-og.webp">
+<meta property="article:published_time" content="2026-08-13T04:00:00.000Z">
+<meta property="article:modified_time" content="2026-12-16T02:38:17.589Z">
+<meta property="article:author" content="Cloris Shang-Guan">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:image" content="https://cloris-shangguan.github.io/images/redefine-og.webp">
+    
+    
+    <!--- Icon Part-->
+    <link rel="icon" type="image/png" href="/images/star-icon.png" sizes="192x192">
+    <link rel="apple-touch-icon" sizes="180x180" href="/images/star-icon.png">
+    <meta name="theme-color" content="#A31F34">
+    <link rel="shortcut icon" href="/images/star-icon.png">
+    <!--- Page Info-->
+    
+    <title>
+        
+            边界 | Cloris Shang-Guan
+        
+    </title>
+
+    
+<link rel="stylesheet" href="/fonts/Chillax/chillax.css">
+
+
+    <!--- Inject Part-->
+    
+        
+            
+                
+                    <meta name="google-site-verification" content="bSxUKpI52_NiOiPO6G3_ZQEIkK338OKj-cPFgPAlt9E" />
+                
+    
+            
+    
+            
+                
+                    <script data-swup-reload-script src="/js/force-dark.js"></script>
+                
+    
+            
+                
+                    <link rel="stylesheet" href="/css/custom.css">
+                
+    
+            
+                
+                    <script data-swup-reload-script charset="UTF-8" id="LA_COLLECT" src="//sdk.51.la/js-sdk-pro.min.js"></script>
+                
+    
+            
+                
+                    <script data-swup-reload-script>LA.init({id:"3QsnGQ0EE6UJbx4d",ck:"3QsnGQ0EE6UJbx4d"})</script>
+                
+    
+            
+                
+                    <script data-swup-reload-script src="/js/visitor-log.js"></script>
+                
+    
+            
+                
+                    <meta name="robots" content="nosnippet">
+                
+    
+
+    
+<link rel="stylesheet" href="/css/style.css">
+
+
+    
+        
+<link rel="stylesheet" href="/css/build/tailwind.css">
+
+    
+
+    
+<link rel="stylesheet" href="/fonts/GeistMono/geist-mono.css">
+
+    
+<link rel="stylesheet" href="/fonts/Geist/geist.css">
+
+    <!--- Font Part-->
+    
+    
+    
+    
+    
+    
+
+    <script id="hexo-configurations">
+    window.config = {"hostname":"cloris-shangguan.github.io","root":"/","language":"en"};
+    window.theme = {"articles":{"style":{"font_size":"16px","line_height":1.5,"image_border_radius":"14px","image_alignment":"center","image_caption":false,"link_icon":true,"delete_mask":false,"title_alignment":"left","headings_top_spacing":{"h1":"3.2rem","h2":"2.4rem","h3":"1.9rem","h4":"1.6rem","h5":"1.4rem","h6":"1.3rem"}},"word_count":{"enable":false,"count":true,"min2read":true},"author_label":{"enable":false,"auto":false,"list":[]},"code_block":{"copy":false,"style":"mac","highlight_theme":{"light":"github","dark":"vs2015"},"font":{"enable":false,"family":null,"url":null}},"toc":{"enable":false,"max_depth":3,"number":false,"expand":true,"init_open":true},"copyright":{"enable":false,"default":"cc_by_nc_sa"},"lazyload":false,"pangu_js":false,"recommendation":{"enable":false,"title":"推荐阅读","limit":3,"mobile_limit":2,"placeholder":"/images/background.webp","skip_dirs":[]}},"colors":{"primary":"#A31F34","secondary":null,"default_mode":"dark"},"global":{"fonts":{"chinese":{"enable":false,"family":null,"url":null},"english":{"enable":false,"family":null,"url":null},"title":{"enable":false,"family":null,"url":null}},"content_max_width":"1000px","sidebar_width":"210px","hover":{"shadow":true,"scale":false},"scroll_progress":{"bar":false,"percentage":true},"website_counter":{"url":"https://cn.vercount.one/js","enable":true,"site_pv":true,"site_uv":true,"post_pv":true},"single_page":true,"preloader":{"enable":false,"custom_message":null},"side_tools":{"gear_rotation":true,"auto_expand":false},"open_graph":{"enable":true,"image":"/images/redefine-og.webp","description":"Hexo Theme Redefine, Redefine Your Hexo Journey."},"google_analytics":{"enable":false,"id":null}},"home_banner":{"enable":true,"style":"fixed","image":{"light":"/images/background.webp","dark":"/images/background.webp"},"title":"I'm Cloris","subtitle":{"text":["Will people from my home planet still come to pick me up?"],"hitokoto":{"enable":false,"show_author":false,"api":"https://v1.hitokoto.cn"},"typing_speed":100,"backing_speed":80,"starting_delay":500,"backing_delay":1500,"loop":true,"smart_backspace":true},"text_color":{"light":"#fff","dark":"#fff"},"text_style":{"title_size":"2.8rem","subtitle_size":"1.5rem","line_height":1.2},"custom_font":{"enable":false,"family":null,"url":null},"social_links":{"enable":true,"style":"default","links":[{"icon":"fa-brands fa-github","url":null},{"icon":"fa-brands fa-twitter","url":null},{"icon":"fa-solid fa-at","url":null},{"icon":"fa-brands fa-telegram","url":null},{"icon":"/images/custom-icon.svg","url":null}],"qrs":[{"icon":"fa-brands fa-weixin","qr":null},{"icon":"/images/custom-icon.svg","qr":null}]}},"plugins":{"feed":{"enable":false},"aplayer":{"enable":false,"type":"fixed","audios":[{"name":null,"artist":null,"url":null,"cover":null,"lrc":null}]},"mermaid":{"enable":false,"version":"11.4.1","theme":{"light":"light","dark":"default"}}},"version":"2.9.0","navbar":{"auto_hide":false,"color":{"left":"#f78736","right":"#367df7","transparency":35},"width":{"home":"1200px","pages":"1000px"},"links":{"Home":{"path":"/","icon":"fa-regular fa-house"},"Me":{"path":"/about","icon":"fa-regular fa-user"},"Rambles":{"path":"/archives","icon":"fa-regular fa-shield-heart"},"Gallery":{"path":"/gallery","icon":"fa-regular fa-image"}},"search":{"enable":false,"preload":true}},"page_templates":{"friends_column":2,"tags_style":"blur","masonry":{"batch_size":12,"initial_batch_size":24}},"home":{"sidebar":{"enable":false,"position":"left","first_item":"menu","announcement":null,"show_on_mobile":true,"links":null},"article_date_format":"auto","excerpt_length":200,"categories":{"enable":true,"limit":3},"tags":{"enable":true,"limit":3}},"footer":{"runtime":true,"icon":"<i class=\"fa-solid fa-heart fa-beat\" style=\"--fa-animation-duration: 0.5s; color: #f54545\"></i>","start":"2022/8/17 11:45:14","statistics":true,"customize":null,"icp":{"enable":false,"number":null,"url":null}},"footerStart":"2022/8/17 11:45:14","mermaid":{"style":{"light":"light","dark":"default"}}};
+    window.lang_ago = {"second":"%s seconds ago","minute":"%s minutes ago","hour":"%s hours ago","day":"%s days ago","week":"%s weeks ago","month":"%s months ago","year":"%s years ago"};
+    window.i18n = {"search":"Search...","toc":"On this page","prev":"Prev","next":"Next","prev_posts":"Prev posts","next_posts":"Next posts","page":"Page %d","recent_posts":"Recent Posts","share":"Share","powered_by":"POWERED BY %s","theme":"THEME","rss_feed":"RSS Feed","category":"Category","categories":"Categories","tag":"Tag","tags":"Tags","post":"Post","posts":"Posts","tagcloud":"Tag Cloud","comment":"Comment","comments":"Comments","home":"Home","archive":"Archive","archives":"Archives","top":"TOP","sticky":"Sticky","go-back-home":"Go Back Home","masonry_loading":"Loading photos...","image_viewer":"Image viewer","close":"Close","exif":{"title":"EXIF","cards":{"camera":"Camera","lens":"Lens","exposure":"Exposure","other":"Other"},"fields":{"make":"Brand","model":"Model","date_taken":"Date taken","lens_model":"Lens","focal_length":"Focal length","focus_mode":"Focus mode","shutter":"Shutter","aperture":"Aperture","iso":"ISO","exposure_program":"Exposure program","exposure_compensation":"Exposure compensation","metering_mode":"Metering mode","flash":"Flash","white_balance":"White balance","latitude":"Latitude","longitude":"Longitude","altitude":"Altitude"},"status":{"loading":"Loading...","no_exif":"No EXIF available","library_missing":"EXIF library not loaded","image_source_missing":"Image source unavailable","unavailable":"EXIF unavailable (blocked by CORS or missing metadata)","flag_unavailable":"EXIF unavailable"}},"about":"About","changelog":"Changelog","links":"Links","link":"Link","friends":"Friends","friend":"Friend","timeline":"Timeline","shuoshuo":"Shuoshuo","bookmarks":"Bookmarks","site_uv":"VISITOR COUNT","site_pv":"TOTAL PAGE VIEWS","read_more":"Read more","wordcount":"Words","min2read":"Mins","status":"Status","runtime":"Blog up for","days":"days","hours":"hrs","minutes":"Min","seconds":"Sec","optimized_by":"and Optimized by Evan","rights":"All Rights Reserved","site_posts":"%s posts in total","site_wordcount":"%s words in total","copyright":{"author":"Author","title":"Title","link":"Link","create_time":"Created at","update_time":"Updated at","license_title":"License","license_content":"This work is licensed under %s.","all_rights_reserved":"All Rights Reserved &#169; %s","public_domain":"This work is in the public domain."},"ago":{"second":"%s seconds ago","minute":"%s minutes ago","hour":"%s hours ago","day":"%s days ago","week":"%s weeks ago","month":"%s months ago","year":"%s years ago"},"create_time":"Created","update_time":"Updated","expired":"This post is written %s days ago, and the content may not be up to date."};
+    window.data = {"masonry":false};
+  </script>
+    
+    <!--- Fontawesome Part-->
+    
+<link rel="stylesheet" href="/fontawesome/fontawesome.min.css">
+
+    
+<link rel="stylesheet" href="/fontawesome/brands.min.css">
+
+    
+<link rel="stylesheet" href="/fontawesome/solid.min.css">
+
+    
+<link rel="stylesheet" href="/fontawesome/regular.min.css">
+
+    
+    
+    
+    
+<meta name="generator" content="Hexo 8.1.2"></head>
+
+
+<body>
+	<div class="progress-bar-container">
+	
+
+	
+	<span class="pjax-progress-bar"></span>
+	<!--        <span class="swup-progress-icon">-->
+	<!--            <i class="fa-solid fa-circle-notch fa-spin"></i>-->
+	<!--        </span>-->
+	
+</div>
+
+<main class="page-container" id="swup">
+
+	
+
+	<div class="main-content-container flex flex-col justify-between min-h-dvh">
+		<div class="main-content-header">
+			<header class="navbar-container px-6 md:px-12">
+    <div class="navbar-content transition-navbar ">
+        <div class="left">
+            
+                <a class="logo-image h-8 w-8 sm:w-10 sm:h-10 mr-3" href="/">
+                    <img src="/images/headphoto1.jpg" class="w-full h-full rounded-xs">
+                </a>
+            
+            <a class="logo-title" href="/">
+                
+                Cloris Shang-Guan
+                
+            </a>
+        </div>
+
+        <div class="right">
+            <!-- PC -->
+            <div class="desktop">
+                <ul class="navbar-list">
+                    
+                        
+                            
+
+                            <li class="navbar-item">
+                                <!-- Menu -->
+                                <a class=""
+                                   href="/"
+                                        >
+                                    <i class="fa-regular fa-house fa-fw"></i>
+                                    HOME
+                                    
+                                </a>
+
+                                <!-- Submenu -->
+                                
+                            </li>
+                    
+                        
+                            
+
+                            <li class="navbar-item">
+                                <!-- Menu -->
+                                <a class=""
+                                   href="/about"
+                                        >
+                                    <i class="fa-regular fa-user fa-fw"></i>
+                                    ME
+                                    
+                                </a>
+
+                                <!-- Submenu -->
+                                
+                            </li>
+                    
+                        
+                            
+
+                            <li class="navbar-item">
+                                <!-- Menu -->
+                                <a class=""
+                                   href="/archives"
+                                        >
+                                    <i class="fa-regular fa-shield-heart fa-fw"></i>
+                                    RAMBLES
+                                    
+                                </a>
+
+                                <!-- Submenu -->
+                                
+                            </li>
+                    
+                        
+                            
+
+                            <li class="navbar-item">
+                                <!-- Menu -->
+                                <a class=""
+                                   href="/gallery"
+                                        >
+                                    <i class="fa-regular fa-image fa-fw"></i>
+                                    GALLERY
+                                    
+                                </a>
+
+                                <!-- Submenu -->
+                                
+                            </li>
+                    
+                    
+                </ul>
+            </div>
+            <!-- Mobile -->
+            <div class="mobile">
+                
+                <div class="icon-item navbar-bar">
+                    <div class="navbar-bar-middle"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Mobile sheet -->
+    <div class="navbar-drawer h-dvh w-full absolute top-0 left-0 bg-background-color flex flex-col justify-between">
+        <ul class="drawer-navbar-list flex flex-col px-4 justify-center items-start">
+            
+                
+                    
+
+                    <li class="drawer-navbar-item text-base my-1.5 flex flex-col w-full">
+                        
+                        <a class="py-1.5 px-2 flex flex-row items-center justify-between gap-1 hover:!text-primary active:!text-primary text-2xl font-semibold group border-b border-border-color hover:border-primary w-full "
+                           href="/"
+                        >
+                            <span>
+                                HOME
+                            </span>
+                            
+                                <i class="fa-regular fa-house fa-sm fa-fw"></i>
+                            
+                        </a>
+                        
+
+                        
+                    </li>
+            
+                
+                    
+
+                    <li class="drawer-navbar-item text-base my-1.5 flex flex-col w-full">
+                        
+                        <a class="py-1.5 px-2 flex flex-row items-center justify-between gap-1 hover:!text-primary active:!text-primary text-2xl font-semibold group border-b border-border-color hover:border-primary w-full "
+                           href="/about"
+                        >
+                            <span>
+                                ME
+                            </span>
+                            
+                                <i class="fa-regular fa-user fa-sm fa-fw"></i>
+                            
+                        </a>
+                        
+
+                        
+                    </li>
+            
+                
+                    
+
+                    <li class="drawer-navbar-item text-base my-1.5 flex flex-col w-full">
+                        
+                        <a class="py-1.5 px-2 flex flex-row items-center justify-between gap-1 hover:!text-primary active:!text-primary text-2xl font-semibold group border-b border-border-color hover:border-primary w-full "
+                           href="/archives"
+                        >
+                            <span>
+                                RAMBLES
+                            </span>
+                            
+                                <i class="fa-regular fa-shield-heart fa-sm fa-fw"></i>
+                            
+                        </a>
+                        
+
+                        
+                    </li>
+            
+                
+                    
+
+                    <li class="drawer-navbar-item text-base my-1.5 flex flex-col w-full">
+                        
+                        <a class="py-1.5 px-2 flex flex-row items-center justify-between gap-1 hover:!text-primary active:!text-primary text-2xl font-semibold group border-b border-border-color hover:border-primary w-full "
+                           href="/gallery"
+                        >
+                            <span>
+                                GALLERY
+                            </span>
+                            
+                                <i class="fa-regular fa-image fa-sm fa-fw"></i>
+                            
+                        </a>
+                        
+
+                        
+                    </li>
+            
+
+            
+            
+        </ul>
+
+        <div class="statistics flex justify-around my-2.5">
+    <a class="item tag-count-item flex flex-col justify-center items-center w-20" href="/tags">
+        <div class="number text-2xl sm:text-xl text-second-text-color font-semibold">0</div>
+        <div class="label text-third-text-color text-sm">Tags</div>
+    </a>
+    <a class="item tag-count-item flex flex-col justify-center items-center w-20" href="/categories">
+        <div class="number text-2xl sm:text-xl text-second-text-color font-semibold">0</div>
+        <div class="label text-third-text-color text-sm">Categories</div>
+    </a>
+    <a class="item tag-count-item flex flex-col justify-center items-center w-20" href="/archives">
+        <div class="number text-2xl sm:text-xl text-second-text-color font-semibold">4</div>
+        <div class="label text-third-text-color text-sm">Posts</div>
+    </a>
+</div>
+    </div>
+
+    <div class="window-mask"></div>
+
+</header>
+
+
+		</div>
+
+		<div class="main-content-body transition-fade-up">
+			
+
+			<div class="main-content">
+				<div class="post-page-container flex relative justify-between box-border w-full h-full">
+	<div class="article-content-container">
+
+		<div class="article-title relative w-full">
+			
+			<div class="w-full flex items-center pt-6 justify-start">
+				<h1 class="article-title-regular text-second-text-color tracking-tight text-4xl md:text-6xl font-semibold px-2 sm:px-6 md:px-8 py-3">边界</h1>
+			</div>
+			
+		</div>
+
+		
+		<div class="article-header flex flex-row gap-2 items-center px-2 sm:px-6 md:px-8">
+			<div class="avatar w-[46px] h-[46px] shrink-0 rounded-medium border border-border-color p-px">
+				<img src="/images/star-icon.png">
+			</div>
+			<div class="info flex flex-col justify-between">
+				<div class="author flex items-center">
+					<span class="name text-default-text-color text-lg font-semibold">Cloris Shang-Guan</span>
+					
+				</div>
+				<div class="meta-info">
+					<div class="article-meta-info">
+    <span class="article-date article-meta-item">
+        <i class="fa-regular fa-pen-fancy"></i>&nbsp;
+        <span class="desktop">2026-08-13</span>
+        <span class="mobile">2026-08-13</span>
+        <span class="hover-info">Created</span>
+    </span>
+    
+        <span class="article-date article-meta-item">
+            <i class="fa-regular fa-wrench"></i>&nbsp;
+            <span class="desktop">2026-12-15 21:38:17</span>
+            <span class="mobile">2026-12-15 21:38:17</span>
+            <span class="hover-info">Updated</span>
+        </span>
+    
+
+    
+    
+
+    
+    
+    
+    
+        <span class="article-pv article-meta-item">
+            <i class="fa-regular fa-eye"></i>&nbsp;<span id="busuanzi_value_page_pv"></span>
+        </span>
+    
+</div>
+
+				</div>
+			</div>
+		</div>
+		
+
+		
+
+
+		<div class="article-content markdown-body px-2 sm:px-6 md:px-8 pb-8">
+			
+<div class="hbe hbe-container" id="hexo-blog-encrypt" data-wpm="Oh, this is an invalid password. Check and try again, please." data-whm="OOPS, these decrypted content may changed, but you can still have a look.">
+  <script id="hbeData" type="hbeData" data-hmacdigest="95d14de73d9aab4f2a109956812a2e2b1fad01d13b09fa71c9d67dfad6460161">6d8fde2f4d16bc98f37ad652fc4ff655b325c61d8717e4f1c9f8ba9a5a611e67a5dcc2d83baa0ef60529bf3bc4cddaa586ae612358d3b2dd3acfbfc6d6c41c861b289112adf21ecc8be1e3fbcb4ddda53061b3738ba5a42de9cad865401d9a922cc15237d057b75c8c96d99148d48c96637db7cf6abf24e704f289831dc13d9ff58e7504ffcd74dcd770e07f70d9d6aede36b6e27f0a1a188f7db97d052158068e467e32ce90eeab170430db942d7f998f56cfd1fe4c5f37339cb7ff61f82430f64c921604732fe728f898fab344da9bb4ab160c4d9b73eb47886c3a804f7bde4661a0545813b0365bdcadb4ffc7194c7f44bcd7bad110a13c8c30f301fd1fced20b829a0bbf01eef8b662759551a458fe3bdfa1c08d6289e1104f7fe6cfec9f0886707fdedb714d9c98ca911b22c364924f8d152cde352a9366cf4fed8557f8e951125b896f1bfd9d58d2ecaa404444f4fff59b7583db445423b5de73f129988a6d59931c8b3639e7b6759b9bd1cd9dfab651fc843617abd07fdc00c266c0740e404e199f6ceb8b615e198bd3972b188578341843e56157a2640ad9eada350b0cd030a535d7bcd0a4730cd618546005492849959b2573f84b6a671fd1f5492a013a02aa50bb312b2e5edbb4fc828ff03703dd368fd1439c79530daf6101738d9c04e31d4739419120b808cd6442ecb9e81cc943fb566b09cca80e074c89cb48ff10dfa23ac28a2ab3c16a4039352499422a475438bd80dc06f29a30cdd3d7813b24d0820c2451c9c3e2fcc8f7e06183e8d0a5b7e437e336506e82d6b97962184988b3c320d046eebd03c12101898983d294a081814991afe3f4363e44b95acee827c89530a098999ed2bae786584483431f627075b17e16999865c1342a22ee522b80343530fd962167c2f2087f0850cf7b602cf5c5b63e69c79046e9dfc04d9203829550539bf76c0c0536a8e808842a7b1c5444b7204a96f909d3c0160d9ecfeb00dacaa6df5dd58cf6cec3c87b78ab1aef1dfe8e8b78104286387d22f40213e32e25b63e5bbffdcf185f738d6b2997477095ad640243fd647c5895bbc1df1cf595c674e39a0a2ee985298a3b2eebdf834c13430045e53c8c62a49a88938fbc9994b4fd801c0e7f44a6801b6887f3e67b14756391c2f1f38841c4c8cd5d788f7dfe173b1b2ec731804365586caa1477d59a8c6afea772cea45cbeb576a43d52bb173368c2600ab34ed05a3eaf0aeee732618fcebc62e3dfd9ef82b914e05a9968d0c9a9c33b48d1069ea0895e72266ed2914f7318b643d3716882ac9e99cfa0c80e41632d502c0eb4b1456873704da0342b47e18b27933597fb8adab3d5e7532520c1d04e34cda8fd177209908ea6ac2d655b041bf2025923f99cc2ecf98ad71b6a71e144196c35800bb1ea641b59a05022b1856fdd7bb37a0243baeb6fb8a3e2e270763aea2185e10790adf5049bad8a8bd1ee378a92ab465728272d67482a325ac615e6c5da9a7adfb72bda8f462bc7c042a3b4d13c1ab760d1539ffa16955cda82a93a08b2b2734727d0612850a04c48edf710f6353edd6eaf18ffcfed22a905652d52281a0c758e3fc3094bc716dd7c44da5368c44b7fd092d92ff1876b0668a691e80b80c706bfcb7b17a24fcaa84cfaf83b8425e5f85893875584c434a8ccd5457dc89ba7ccf3d4ae8d5699738746f57790be6830a6cda8a34f2b193c613dd90aac4f560ccce1d9a7fefdfcb257961a6724d84ae2da453a188f1138f9221b0134b4fab1d423e32ce46eadfa99399bf25464db95f49acc91dfa99ed40bb9a6dd13cbde498cda93dbee99ee34ac7ced464d64c328ca43a0ff01b8a9d4cc306d75ec566c5faaeab31cb15a1afff867f7f5fd79b1aa305fbf1761bb74a48c97e3baa24e4e8a275072b0a4d98c0eeb2fbfa2560f57b1f524553a4cb51104e178d829ba86bd21cd0798b056da9186c1554f5a43a4037cacaecb418383bb17dde16d3a21a357856c1d33dfd628973257ee27628123c73f05f71436158b531c765cf4528e5e4e7e82b40f7954c929c286bf79bff0538d5c51e0f45b9fef00548d43609d7bc46879c5273bfaf90d5f67f309d20224cb4623c35e882a48dcdc3e394716aaa0de42a37f007d4440ba55d4fe5f1df2d8d80716ce1de686475dbd261f02cd50d0b6e3f6b19aa42ea5e1188d7489c051772981c3ec9e6b014ad32475bdbaaefead9a46fe874579b5b7ef17be2209c587e1d231ef26722197e6bbbf02225b44041675a2af9a13b2b1f1e2b60458ca3cea11bb5654bde85e20ca461aac5a6257fe13c0f40d9fa3cd068bd30cdd65eecbbf0895924b43a393da7a55f61297d10dbc20788df4794ed9049a8a45476550142bfc725c7252a469f0b84f8fce131d2e4af847923283fda5ccc336c6df2b9572a7ac3364251f5cc9a65839770250859560a4ffed4931c0fe0ca1b060595e1bb21219f49fcf1d4a1b17be198aa5a9b110405769907e55b54504660abe432d75358a395aa18d024330f57a825f916105961e948b71eaaa1484d26339333c61a369d6cb764856d153b9265e1048c6e344876270987a439b92e20af57217f1c5a46370da80bfefa31ae97d464431b62e07efb85f3f357311959098b71e4f74a380ba299e6efef2edbaae4c02429d2e5959aee33ad4a8704597b56f1182b6d89704757fd74397395353096b653f9c169253fca673c3d432146478134852cb29f1a096a773863ba010b29af9c9ffb1de71ed955a016736ccaeefd2c97fa3c1233b481e29f4471083de93fe9467c06d36c740da474c479b23279170bcccde05fc21c51eabdafeb0790021427c7fe41cf8eb3dd0735954ff55cd46d93f4d4e4aad4020f0f8bf51de9780301b68f5897bf36f848b779d4ad95ef3b37287e1f3255a9bdc242df6741483ed7d303575efbdb2ed248e68d7a5eb1bfc21b069f9119f602cf83d497b96e934c5497b8092ff7b5991eca7b607e9cb0d06b1cc07cb22e903a421bc6050d63bdf00c4d733a198ab9ede2882d23da3bd7ad56ddcdf335fe9e61cf8b6718159969cea1f5aca8e03a5dd5bf2ee377d046dd0bef6d97e22ddccfa447948e4588d3eecbf87b45604f2c5069c3623fbe1610e7e3dbd45dd7f37def4ccb039890f0f1a86a379c8afa7cabd7a6296c6f7f7a7d8e03ccde3dc533924b42f7b49929a1e40e1b7cccbaa59152e72c487a4ea98da1d3a8561e1a1fc5dcb4b99f08df1b67888fe26b78414f897b18d9693aab750866874b8f39cfa0ca88ed288b0deb08d484d850d1bc3811a133ec591cb12b1c77c1ddab5c53263b11d55000f9334030264ed586dc9a9f79a0baa387d07f515550be31b9f914d25259c0792332952de4febef7d442289b49aff23db47e79bf26e13178c8bbdf9251925f2938b1943d23f50319145cb00b85a7b9cbf7b5bf3f10f5dc343ad6fe3ecca4213c1c71741cb7ae48fa786ff5735373392dea6b5f6383e34011353da7dc95978935748a3ffc4e375dc3557d5786556e141f4b9281acf67cbbb49cb30ad52f936fba4dbb85cea7d23ed1f703c0ea8a3a8f6d60bd8e9a4b4ee4d0c536a62bc548c469f437f500c6a0ee5f48fef0fe3b4ea38ead7338c945e23e9a533b77a2bbc308664758e108f89951d65ec2a0c067fe483efc7702e8e74607044a39d975d235bb8786167ca826a1cea7fdbcd6eb97c4c01ff544f972731d08c9895d30d6b263c387978d262309d3882c8ebb05d780ccafa080d0269eae3fc2555f212be3c4cfb688aaf3ef595e47fc38093456da9ccd4c0cf68fbc38c4ddff227f9462c8aeb94c6dc8947e5effe77e2b30584399344232a370047784a94b4f40316b8d0102b9afccf41a4ec86f4191175321618041c1e63568f2cd0bd101ba2e0853b6e542e92069636dd4faf5507551251ec8a8b9d3a8f53da294b000e1abbfba6c61625e128a9236b10a042abe3fdee501a32ccdb8ce17b02544ebde8e56d59362e47f928666c43bf6749a89d426b4d13804e5d613ada205d57134d21352e680a908018e610f177ae28b998f121d05968502a46daea2d41cee4551486679a1773b8a5798feb992b837c865aaa54146c2dfad8230c4cff57b8b8047b45d55fa5c3766e30fcba2c0ccdd6e334c259f7cb84ca5e131fd97d5b21a9153ee699af53f3acb78b6fe0f7ae2bdcf5498c3dc02d071d322991a8472d0e35194810c3c242fcc342665aca9a2a58bceff9f61e8a24ed13d85bfa362f80912cf7839a48780430bb308299090b6ccf8644fd9f41a531b99ecbba5be701e2a504a6a452e32ca0f9e3bb69c4382769c049c0df652a4572caa1fbfeef8234dfd036a156ded8931aca9817e5c8c96c929804855d44319cd6703d132b451ce4c09b2b5819bb2295a78f2dcadfb3aee9bb4d53b07d69a3db4217a748907900690d9400c2a2447a99923705ca152ad311ddfe790290a44fa44573eb85d8bc755c416f4a99f6c6c2c0b4a47297658e18ea1786774b0e5ca3fbf3eb21d82060cdc21f7837443857cf74bb40ac1936fb2af780652e3a658473f73aea049cb6f88742f225ab112d5125ff5e021af8ecdb885ee02ced062463f8a426821f3db465db13677bf75404a371c76093c76acd4e8bc0fc5e873dfaab63ed045a1a667752997c2027efb6203a7a13f84cfafa08f2b68add5fb6117c15c9ce825e82a1587dcf6efa5b4c14099e29d659648b03f36068037769a44a3cf567b26c574570ce7d7c1aaa69000675239a562983fdee3b4d797a35f562038cc7132a2d3672e35d113869c7dc24a05fd0fefb3e8b1138057f06fd87933ceae7fd7efd8cc52861d2ac156fbe64209670589e9a20241b08c8c3a064772556f63fc46f89fa227848a682e006f1e4237d9fdd975b1bb5e65fd27f6be31ae53d6000ef71d876f87c621ad7f84b490bce9be6a6b55908bcd1d70a8e4e96810190313bdaef8ccaa87d67257989b465520d479214ff46ebed223dc48b4f21b200806c731c4ab8eefe2c9d275a4b529879ab015685ef9c6f0b4ff6788111c8c2e54af39604cb51cb1182554329ebd5e824f409e569584a6ec7eb52f46de66899bdf63457bfa2591a0cfef8fbc3d682d288caee096abb3fba2f8433c778f44a4f5d94ca3a586830bda37464c44356850b3ba972a444ddd6d0192ca025ac8e9b689b8f198da105820004f71a8b75161aad902f46ba42e83c0d5ef2506d6179df606890b12556b759f76d0b75996d7a6ac8ee7596a8f6d5b61ac7fe8770aae5a86b3461ae0e121bb501774b7c1b79b358c44f43aaf825b361e83309f83acde0323b8298fd98794aae6d8ba28b5bf44defbbf046d1b5d150dd225f6d4be78ead62b85d848e46d638128b065630f61bf9560060aa4255eeedfa293af530f305f5139ef2fb837add401e4ddc953bff32305a892a12924b47b335071df77385f59df08663369061f51cba9325e319465be13b8e294cff9466e2c5595c24a577eb36061ba0d77d64584aae3e6fb2f8b14c978a4b3a5a83691ea807ee75e7e4231ac2355d56a3d0ff5659101c9c61ba4fe2dd8bed822139dd5c1fe810b8e471d4f1191a5f4f023227696a1ff22b3cf493eab0967770fb4dfe5e8d3b772e06f85a5bc542cc2dcc3ce411930ec40403c1c47fe805189f11e0c8b9998fcce78b5173c10992d281e5fa987d4fb09ef37edfe07afa9dc731ea50d3be4cf4e146acec755c072c8bc850fa8fb5f4238cf5beffd79c4e5b92fef2d1851ea102cdb940dea90ab019fed86b5147338ae1196920234684a93fba6a703852b0eaeda451909847392fbc7fd73338e4a134933d6e7704c9f4c97d95ebf4cf9dea6176c27189b8efdb35ceecfb915ce4b6e62482848ded9ab0969625c992f8ffae80829c32915375f4f5a0c2c15396c54923468a7503cdc5096254711b30360c26a17a0bbc3ac42a82b1eef7d2d1755c566e2a2ba3b99c314736ae5cf6856581a9521c24f16b7f656ce8c73d2d1b949d1cb06b0dd6b151f7ad724b4aff1fc7682d135bcaa16d4799d400cd0a8aa2872363101fe47bd08efce09d8065e4b576612c00be93061ed92e8b62d35aee0e5688c92cf05da13877e9a7b6d48d4bb2419c01cba1c1c3ecdd86ae7cb80a05f17d009df553bb65da65867d585d67207af0532da5c8d95ea56f1b15b3c60edc045e4e98010495f181bb309acea0b38339fa4e3767edde4104787bd8750f1e9ee4d18ecec41c85760ae7644aacdc533a0db86431fc0105bfb1595dccd8ef38c72936a704b2adb508fab523e3712ce5d368defd44f89e67fb463e881e3b47e12968205f1f8ca9731a92f3c8a1fe76b7761d80d06faefdb38a6925a1e3405160c3bcbe6a6494d0de291735c2a23a3a3c19d31391746b7b4b6a09e13b2e794dc1a6297ad6ecab58d0c594aebc7f5cebceb6c54528f20fca91af05b7aa000aab77f306d6edfd64d7062dbc9e348d18a495d88e745e9c2ca38f3c54c5ea42b4d368fa9b1b55982adb8771ba081331b7bb23c72c4f48e46d45d823f18308d0909443a1b43ce376a3935e7d05f6853cd3a1ab0796c4771574a784f2f473a91074d182551e0828ce1bd15329cc06229ae6987c2c456029ba6f8de2579407e543669b4727a4f9d08d07185662c597360ff9f213ae19ba9436dea8b6fef19c9ad410aa0d97f7f09b5b4433d415bdc72d88b893693b5ed8fa5cc3c92bab0375679f584869fc40bc04b6d2a378720827fd6d57b1b3355b7b1e7adc87662773330fac1b4c3df3e684d4a6a492afa8b35e9ae3701ac977d3438ebff9632f768bbd8b10f889de536c740bec18ad36378ae9ef76cd08e7486def6168b500db1015d7c385bd409bd85286d64619bd03806fffcd911bc0ac10948efb448f540b6dbddda306ee0d2470a309a0d9c2bae116e44eff2bb6c55d0e10c145b41161fb8fb2199f7a4212ab489bba48324aa64fc06bc92aa41c082f4ac83410a9db56ae1185c19ac7229754d0ca60b40e8a535b97791d375d8b6c5b77061e5dfea8bce0355f5c396c8063880d6240ca1bb49d6d8e0bdad8bec331928fd3484d4884eb2b0a8812fb5d638e231117e4a58c6666a022067cca311938656cc6926f4ad09224df85eedaf7d27e3e521417700b4135aebc84e2db8f80cb6f8386a75900152fafa1c0721cfb3a1328dc18657a6c4585927351dd7722ba438d34d8dee19d8eaf5e868837a4a7e815cbc546b783312e841f9edaf42d36a359593513591a3eb64685feef908d9039c5b133d16a032dbfa042de944bcfc9a9df5d515ae48911ea1ab4eee2d1989da6a969466822f8a42454452a5f1987e39b747756c34654a37e13fc09a9cd3e0afd5e4217fc0f0bae784510aa2a316c761bf298714a7968e028fc67dab8005e671c9ffb3aea38892e44fe7c9a78717841808e8b13e226a31438a903c206ce4792e61868bf98f90076096216fc49d895f83501282f53e4303490f5a09fe4a71008f223d15210f32714ef4aae651e7c1f5c3b7159284c648eaf5f01407c166dccf6c299f78cb76c807dfa62b2d52fc2111fab17378c1f02f8935f1db6aa139dafe4cba7d6cd025facae838a436681d003aa01ef87a4eb23c3669287e214451f3da2cca923bda3267eff9efcae4cb582ce400a51461625753d57418b56e5ef510b5b3e6e99d0d66b5fd3a1200465efe69f2c717b388fac12f1e7b9c3037283ca22930938b466b47ec62621dbb3cc7a84a93fe4bc6f0d6339b1b5c72b9cdd1ce49123abac00584d11b4e22c0cd286bea03ba98222ee9cec3fbd32d775f1565c50bbff9e82ce63fe1ae108a74f647e3390c7adcc9c871addd9cb00a7d15050fe493ab4bf97c3210b8d87c7a0e9e7ab6cb4d2756e24884ba1658cc719edece6cddf12f9443b352f1fd641924d2aa082e0b48032d0d578b6bf7127d5f162c44e3e748782aeb12ee30daa6d24d6c26e0c41dbe32f10daca4efa25e5f394cfcc89aa11e20dcd3929b2843c06ca27d77f103f970cb6783738bba95e1ba7f86892f96199bf722160b3fe773ebb19826e4570293ed062440bf2c472605f1fa4f0cfcbb64a3b5bee5e5a5eac41f96e5e33db35fc9393eba4bdc83a9e971f3907bff4e2ea478d9de826909bca3fb695f0593be596b1b3c58ad98f686ccd91a60fa7a43e533cac40878b82a048bfba4505e61a090f14b9a43a711c243ee554991c6f0a4cb689cb1b59cd4156261aa94598c28a277c3db323dfe9e15b2b669ee7fb2fd6c40e334b6f18d134f74489b8c4145405fb5ee49dd178f31712346fda8a285a9691d2327ca5a5222b5066b514d80d6157251f7fdb6174302d52ed0b72ddf761817611389bfb4eb50349bd5ba8400f240dc4827bdd79ead195cbf9882461732881c60bf52b77da1f18d3ac1dd5d6f63bc598311cac2c6da4636277c7e12c8765cf6bfe94ee1ffad39e898fb8d81519fd9254a29e236d8b44d245ece55b7b682d1c8a6ef4a045ab55d46fc2009d3aa73221dc67589e52e1b5367c0b498779325fcb508d4f3df44061361ad9042af017fa6f09e34779421f5a67e77fcb5ce0066be4c07ca10b5eb9c7fc3418299b69d311e62c4b9c7c9bfe6d452789472da74a1fe560c1edeca2efc842ab73c21e961e35d86705c42720aed8cb3039303a1e4d89ec9a1c3d2abf622cc9730dc47e9fb03552175e778b6a5ac1049619a00bff52fcb3a83277c7cd1e6594ecc8191e7a6e594df00d3e2df5f1e3ef828330f33975ff1e23526fcdbdd11275114cc3b920dd92cb06535a848ced9d2decfc1fdb7419a53a23dc8dd2ab5e1acc907fda634a10737625edb5549e036fb5f46cd4a005df57453b89e72d6a8f9827e9888f87980d3d8da1ddffbc67dc81a00edaafe6290562eb19ab30c6f6dc32a5a973ffc7cd900724445bc8325bcbff61b9131195217cebb39f419f3b29d24d0da48db513ea70e06d656153b30738c41cf4748edb556a2f20eff9ea40a1e6f64744e1bfaf5305ccbd1a6747bf7b137c1411f3c7d0fa1622edc2c4650405570d29b3ade6314bdef3fb7fe9f6a39176a3a6e186171a5ee8f3569a760a84ea9d79f599259738651ae18d9d84806b1d57cbce526207462ca2e61a7d60ec4b679e9461962df4b4e059ed25d44bf37269426e0c8531aa6ec058ab7b31a0fb9a508c9dee35940c86f8d066a90ea7f78a7112eb1880a7929feafc17cff5febba08aebf26ad13694c90572116cff36f3298eba6606c84fb8f680fc582567b9ba3f9ae18e1d8a9b2ea0719a06d23284030e87dedd0f6666425cefe2d8a67bddafbb44a9342a0c9f06eacfb0b14850422d9afa5614486b45988e9f9ba52240a512c74e9f8fb21f30feb7a8b1056d91835038388fa8f31a52c958ad1d8d359a2e2183e9adda5f901e2e54165c4204caa38a5a4a4a25c0448f92e413b311a5ee936fa3a07406519e5a03f2424a5f1a0996f5485bddfe84345cb308760ea692e64caaa321c366c65796ba5b6319ad4c6f2f497d7298f88223fc59e883f630119a62ea9e37803987e9cde944cea9620b5d706e6d1c7ad6c9d485f58e0f9e3e11b54360bb2a93a2df6c113f9f9a55dc3dce7ab6d8b9952079383fdd3d1bf589c8cb75697035e4475c0d0591fafd860435fe5a59f00461ab237175832df0fd7a42499486f74034c57adb37a06613b71ddfbda1e65cb2945f0c791763b7ff57aa7d762e8c478b5955ed84451acd33125dbd5155bc86506eef7bea8bc8994da91802f6cf489f420ffad1de7d1e4443b2813ae110b1ad63f83c9b4dcfc952c4b65c76a533248a90d132261c5c26a1db13239ce3c25a62ba865034e0c5c0ef84a4417f4666cdfcfc9b5a09fc6b705f83e8e52baa10b7d977d4f9fcc5e401dee175d8c4c16a88ddbc8f3ee190ffb46ab98727fef58d79d612af436a4f6ef8c447875d93263e9caa0b397bbec3d2a8c4227b616da332c247bf73c2fe86c75ecdd46277d3a7e58bbfa80a5e2dfa1ccad93b8df54cbcaa7012ae759ef814d20a0bcef6ca4d823652aa38cb59ef527704e4bd322e0914e0c6c692e559a66722a2de2d64fb169abc18eaac190bd10f220cef1a2206ac1f603cb42c428d64dc25ae580440bcb739edd693f99066cd307f5b6f39be2e66a677af7918920b8f77584babbde054fb47be79a84842338c9560e5878d21a63407a9449d186da612dfa2762e570f0c750ec0b619ce50ff83a9c7f8303da56cc6617abb44a69f4f67c5ae3d40fc220f2394f23334dc5674e9c39c66c85d32a8ce1da19a5a002f02a7c87ee43a33004971e358b4bb20977130d4afc4563861ae3594e9a3665d60bb21200b0c7acb41a0c3d997a52ba56c596b34fe07365d55ba85e15b67b328614214e6cdfaf0718b131a7464424e49615f65a7b4bb24416d754d94fb8cb9387b5a14211bcccf2852b066fe56fb6a26dc663cd62dc0ce1a0ca33773fc6e33ebdeec17a5c2658cef63c8c1f91e9ab9725ed8fc9dd0b40a371207eee298c8b4fee86a3ad48d781e8339c5275047ce48cb8b343f9df1b2dc63d3aa3acba855b2c7e5b8791414ba98fb0dfc0a82120c6e7cd80c3c6ca68c54afc89cf9d3819d982ce5d8d082e9415b5e152e615599b870d72410b361b4c80a89232dcc20c4713be7bec6dd093fb444c427c8be74d63bc3cd84e5c90193da17b17db1c9e060c032404cf2ab16f73f574cc9e4bdfbd0cab9bc24e51594da392a79ac1d9a35a666b710611a5b</script>
+  <div class="hbe hbe-content">
+    <div class="hbe hbe-input hbe-input-default">
+      <input class="hbe hbe-input-field hbe-input-field-default" type="password" id="hbePass">
+      <label class="hbe hbe-input-label hbe-input-label-default" for="hbePass">
+        <span class="hbe hbe-input-label-content hbe-input-label-content-default">密码</span>
+      </label>
+    </div>
+  </div>
+</div>
+<link href="/css/hbe.style.css" rel="stylesheet" type="text/css"><script data-swup-reload-script type="module" src="/js/plugins/hbe.js"></script>
+<script data-swup-reload-script type="module">
+import {initHBE} from "/js/plugins/hbe.js";
+  log.info(ensurePrefix("hexo-blog-encrypt: loaded."));
+    initHBE();
+</script>
+
+		</div>
+
+		
+
+		
+
+		
+
+		
+		<div class="article-nav my-8 flex justify-between items-center px-2 sm:px-6 md:px-8">
+			
+			<div class="article-prev border-border-color shadow-redefine-flat shadow-shadow-color-2 rounded-medium px-4 py-2 hover:shadow-redefine-flat-hover hover:shadow-shadow-color-2">
+				<a class="prev" rel="prev" href="/2026/08/18/Aug18%202026%E6%96%B0%E5%B7%A5%E4%BD%9C/">
+					<span class="left arrow-icon flex justify-center items-center">
+						<i class="fa-solid fa-chevron-left"></i>
+					</span>
+					<span class="title flex justify-center items-center">
+						<span class="post-nav-title-item truncate max-w-48">新工作</span>
+						<span class="post-nav-item">Prev posts</span>
+					</span>
+				</a>
+			</div>
+			
+			
+			<div class="article-next border-border-color shadow-redefine-flat shadow-shadow-color-2 rounded-medium px-4 py-2 hover:shadow-redefine-flat-hover hover:shadow-shadow-color-2">
+				<a class="next" rel="next" href="/2023/08/11/first/">
+					<span class="title flex justify-center items-center">
+						<span class="post-nav-title-item truncate max-w-48">First</span>
+						<span class="post-nav-item">Next posts</span>
+					</span>
+					<span class="right arrow-icon flex justify-center items-center">
+						<i class="fa-solid fa-chevron-right"></i>
+					</span>
+				</a>
+			</div>
+			
+		</div>
+		
+
+
+		
+		<div class="comment-container px-2 sm:px-6 md:px-8 pb-8">
+			<div class="comments-container mt-10 w-full ">
+    <div id="comment-anchor" class="w-full h-2.5"></div>
+    <div class="comment-area-title w-full my-1.5 md:my-2.5 text-xl md:text-3xl font-bold">
+        Comments
+    </div>
+    
+
+        
+            
+    <div id="waline"></div>
+    <script type="module" data-swup-reload-script>
+      import { init } from '/js/libs/waline.js';
+
+      (function() {
+        const startPath = location.pathname;
+        const startTime = Date.now();
+        const retryDelay = 200;
+        const retryLimit = 5000;
+
+        const runWaline = () => {
+          if (location.pathname !== startPath) {
+            return;
+          }
+
+          const container = document.getElementById('waline');
+          if (!container) {
+            if (Date.now() - startTime < retryLimit) {
+              setTimeout(runWaline, retryDelay);
+            }
+            return;
+          }
+
+          if (window.redefineWalineInstance?.destroy) {
+            window.redefineWalineInstance.destroy();
+          }
+
+          container.innerHTML = '';
+          window.redefineWalineInstance = init({
+            el: '#waline',
+            serverURL: 'https://example.example.com',
+            path: location.pathname,
+            dark: 'body[class~="dark-mode"]',
+            reaction: false,
+            requiredMeta: ['nick', 'mail'],
+            emoji: [],
+                      lang: 'en-US',
+          });
+        };
+
+        runWaline();
+      })();
+    </script>
+
+
+
+        
+    
+</div>
+
+		</div>
+		
+	</div>
+
+	
+</div>
+
+			</div>
+
+			
+		</div>
+
+		<div class="main-content-footer">
+			<footer class="footer mt-5 py-5 h-auto text-base text-third-text-color relative border-t-2 border-t-border-color">
+    <div class="info-container py-3 text-center">
+        
+        <div class="text-center">
+            &copy;
+            
+              <span>2022</span>
+              -
+            
+            2026&nbsp;&nbsp;<i class="fa-solid fa-heart fa-beat" style="--fa-animation-duration: 0.5s; color: #f54545"></i>&nbsp;&nbsp;<a href="/">Cloris Shang-Guan</a>
+            
+                
+                <p class="post-count space-x-0.5">
+                    <span>
+                        4 posts in total
+                    </span>
+                    
+                </p>
+            
+        </div>
+        
+            <script data-swup-reload-script src="https://cn.vercount.one/js"></script>
+            <div class="relative text-center lg:absolute lg:right-[20px] lg:top-1/2 lg:-translate-y-1/2 lg:text-right">
+                
+                    <span id="busuanzi_container_site_uv" class="lg:!block">
+                        <span class="text-sm">VISITOR COUNT</span>
+                        <span id="busuanzi_value_site_uv"></span>
+                    </span>
+                
+                
+                    <span id="busuanzi_container_site_pv" class="lg:!block">
+                        <span class="text-sm">TOTAL PAGE VIEWS</span>
+                        <span id="busuanzi_value_site_pv"></span>
+                    </span>
+                
+            </div>
+        
+        <div class="relative text-center lg:absolute lg:left-[20px] lg:top-1/2 lg:-translate-y-1/2 lg:text-left">
+            <span class="lg:block text-sm">POWERED BY <?xml version="1.0" encoding="utf-8"?><!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN" "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd"><svg class="relative top-[2px] inline-block align-baseline" version="1.1" id="圖層_1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" x="0px" y="0px" width="1rem" height="1rem" viewBox="0 0 512 512" enable-background="new 0 0 512 512" xml:space="preserve"><path fill="#0E83CD" d="M256.4,25.8l-200,115.5L56,371.5l199.6,114.7l200-115.5l0.4-230.2L256.4,25.8z M349,354.6l-18.4,10.7l-18.6-11V275H200v79.6l-18.4,10.7l-18.6-11v-197l18.5-10.6l18.5,10.8V237h112v-79.6l18.5-10.6l18.5,10.8V354.6z"/></svg><a target="_blank" class="text-base" href="https://hexo.io">Hexo</a></span>
+            <span class="text-sm lg:block">THEME&nbsp;<a class="text-base" target="_blank" href="https://github.com/EvanNotFound/hexo-theme-redefine">Redefine v2.9.0</a></span>
+        </div>
+        
+        
+            <div>
+                Blog up for <span class="odometer" id="runtime_days" ></span> days <span class="odometer" id="runtime_hours"></span> hrs <span class="odometer" id="runtime_minutes"></span> Min <span class="odometer" id="runtime_seconds"></span> Sec
+            </div>
+        
+        
+            <script data-swup-reload-script>
+                try {
+                    function odometer_init() {
+                    const elements = document.querySelectorAll('.odometer');
+                    elements.forEach(el => {
+                        new Odometer({
+                            el,
+                            format: '( ddd).dd',
+                            duration: 200
+                        });
+                    });
+                    }
+                    odometer_init();
+                } catch (error) {}
+            </script>
+        
+        
+            
+                
+        
+                
+        
+        
+    </div>  
+</footer>
+		</div>
+	</div>
+
+	
+	<div class="post-tools">
+		<div class="post-tools-container">
+	<ul class="article-tools-list">
+		<!-- TOC aside toggle -->
+		
+
+		<!-- go comment -->
+		
+		<li class="go-comment">
+			<i class="fa-regular fa-comments"></i>
+		</li>
+		
+	</ul>
+</div>
+	</div>
+	
+
+	<div class="right-side-tools-container">
+		<div class="side-tools-container">
+	<ul class="hidden-tools-list">
+		<li class="right-bottom-tools tool-font-adjust-plus flex justify-center items-center">
+			<i class="fa-regular fa-magnifying-glass-plus"></i>
+		</li>
+
+		<li class="right-bottom-tools tool-font-adjust-minus flex justify-center items-center">
+			<i class="fa-regular fa-magnifying-glass-minus"></i>
+		</li>
+
+		<li class="right-bottom-tools tool-dark-light-toggle flex justify-center items-center">
+			<i class="fa-regular fa-moon"></i>
+		</li>
+
+		<!-- rss -->
+		
+
+		
+
+		<li class="right-bottom-tools tool-scroll-to-bottom flex justify-center items-center">
+			<i class="fa-regular fa-arrow-down"></i>
+		</li>
+	</ul>
+
+	<ul class="visible-tools-list">
+		<li class="right-bottom-tools toggle-tools-list flex justify-center items-center">
+			<i class="fa-regular fa-cog fa-spin"></i>
+		</li>
+		
+		<li class="right-bottom-tools tool-scroll-to-top flex justify-center items-center">
+			<i class="arrow-up fas fa-arrow-up"></i>
+			<span class="percent"></span>
+		</li>
+		
+		
+	</ul>
+</div>
+	</div>
+
+	<div class="image-viewer-container" role="dialog" aria-modal="true" aria-label="Image viewer">
+	<button class="image-viewer-close" type="button" aria-label="Close">
+		<i class="fa-solid fa-xmark"></i>
+	</button>
+	<button class="image-viewer-prev" type="button" aria-label="Prev">
+		<i class="fa-solid fa-chevron-left"></i>
+	</button>
+	<div class="image-viewer-frame">
+		<img src="" alt="">
+	</div>
+	<div class="image-viewer-exif-panel hidden absolute left-1/2 bottom-20 -translate-x-1/2 w-[min(92vw,420px)] max-h-[60vh] overflow-hidden rounded-2xl bg-background-color-transparent-80 p-4 text-left shadow-redefine-flat backdrop-blur-md" role="dialog" aria-label="EXIF" aria-hidden="true">
+		<div class="flex items-center justify-between mb-3">
+			<span class="text-sm font-semibold text-first-text-color">EXIF</span>
+			<button class="image-viewer-exif-close flex h-8 w-8 items-center justify-center rounded-full bg-background-color-transparent-80 text-first-text-color transition hover:bg-background-color-transparent-40" type="button" aria-label="Close">
+				<i class="fa-solid fa-xmark text-[0.65rem]"></i>
+			</button>
+		</div>
+		<div class="image-viewer-exif-cards grid grid-cols-1 sm:grid-cols-2 gap-3 max-h-[50vh] overflow-y-auto pr-1 scrollbar-hide"></div>
+		<template class="image-viewer-exif-card-template">
+			<div class="rounded-lg bg-background-color-transparent-40 px-3 py-2">
+				<div class="image-viewer-exif-card-header flex items-center gap-2 mb-1">
+					<i class="image-viewer-exif-card-icon fa-solid fa-circle-info text-xs text-third-text-color"></i>
+					<div class="image-viewer-exif-card-title text-xs font-semibold text-first-text-color"></div>
+				</div>
+				<div class="image-viewer-exif-card-items flex flex-col gap-1"></div>
+			</div>
+		</template>
+	</div>
+	<button class="image-viewer-exif-toggle flex items-center gap-2 hidden absolute left-1/2 bottom-6 -translate-x-1/2 rounded-full border border-border-color bg-background-color-transparent-80 px-4 py-2 text-first-text-color backdrop-blur-md transition hover:bg-background-color-transparent-40" type="button" aria-label="EXIF" aria-expanded="false">
+		<i class="fa-solid fa-circle-info text-xs"></i>
+		<span class="text-xs font-semibold uppercase tracking-wider">EXIF</span>
+	</button>
+	<button class="image-viewer-next" type="button" aria-label="Next">
+		<i class="fa-solid fa-chevron-right"></i>
+	</button>
+</div>
+
+
+	
+
+</main>
+
+
+
+<script src="/js/build/libs/Swup.min.js"></script>
+
+<script src="/js/build/libs/SwupSlideTheme.min.js"></script>
+
+<script src="/js/build/libs/SwupScriptsPlugin.min.js"></script>
+
+<script src="/js/build/libs/SwupProgressPlugin.min.js"></script>
+
+<script src="/js/build/libs/SwupScrollPlugin.min.js"></script>
+
+<script src="/js/build/libs/SwupPreloadPlugin.min.js"></script>
+
+<script>
+    window.swup = new Swup({
+        plugins: [
+            new SwupScriptsPlugin({
+                optin: true,
+            }),
+            new SwupProgressPlugin(),
+            new SwupScrollPlugin({
+                offset: 80,
+            }),
+            new SwupSlideTheme({
+                mainElement: ".main-content-body",
+            }),
+            new SwupPreloadPlugin(),
+        ],
+        containers: ["#swup"],
+    });
+
+    window.dispatchEvent(
+        new CustomEvent("redefine:swup:ready", {
+            detail: {
+                swup: window.swup,
+            },
+        }),
+    );
+</script>
+
+
+
+
+	
+<script src="/js/build/main.js" type="module"></script>
+
+
+
+    
+<script src="/js/build/libs/odometer.min.js"></script>
+
+    
+<link rel="stylesheet" href="/assets/odometer-theme-minimal.css">
+
+
+
+
+
+
+
+  
+<script src="/js/build/libs/Typed.min.js"></script>
+
+
+
+
+
+
+
+
+
+
+<script src="/js/build/libs/moment-with-locales.min.js" data-swup-reload-script=""></script>
+
+
+
+	
+</body>
+
+</html>
